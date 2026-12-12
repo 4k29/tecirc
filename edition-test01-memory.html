@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /dev/test01/memory/editor/
+sitemap: false
+noindex: true
+---
+{% capture html %}{% include_relative memory/editor/index.html %}{% endcapture %}
+{% capture head %}<head><base href="{{ '/memory/editor/' | relative_url }}">{% endcapture %}
+{% capture home %}href="{{ '/dev/test01/' | relative_url }}{% endcapture %}
+{% capture start %}{{ home }}"{% endcapture %}
+{% capture section %}{{ home }}memory/"{% endcapture %}
+{{ html | replace: '<head>', head | replace: 'href="../"', section | replace: 'href="../../"', start | replace: 'href="../../notes/editor/"', 'href="/tecirc/dev/test01/notes/editor/"' }}
