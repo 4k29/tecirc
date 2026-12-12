@@ -1,7 +1,6 @@
 import {chromium} from 'playwright-core';
-import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+const browser=await chromium.launch({channel:'chrome',});
 const host='http://localhost:8050';
 const errors=[];
 try {
@@ -20,8 +19,11 @@ for(const design of ['test03','test02','test01']){
    await goto(path);
    const result=await page.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('h1')?.innerText,document.querySelectorAll('img').length]);
    if(result[0]>width+1||!result[1])errors.push([design,path,width,result]);
-   if((path==='/' && width!==320)||(width===1280&&['/notes/','/notes/ipad-to-paper/','/memory/'].includes(path))){
-    await page.evaluate(()=>document.fonts.ready);
+   if (process.env.SHOTS && width===390 && ['/memory/nagano/','/about/','/notes/'].includes(path)){
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].filter(img=>img.getBoundingClientRect().top<innerHeight).map(img=>img.decode()));
+    });
     const jpeg=(await page.screenshot({type:'jpeg',quality:64})).toString('base64');
     for(const chunk of jpeg.match(/.{1,5200}/g))console.log('SHOT '+design+width+path+' '+chunk);
    }
@@ -32,17 +34,22 @@ for(const design of ['test03','test02','test01']){
  assert.equal(page.url(),host+root+'/notes/');
  if(design==='test02'){
   await page.locator('input').fill('ipad');
-  assert.equal(await page.locator('.entry:visible').count(),3);
+  assert.equal(await page.locator('.entry:visible').count(),await page.locator('.entry').filter({hasText:/ipad/i}).count());
   await page.locator('input').fill('');
   await page.locator('.tools button').click();
-  assert.match(await page.locator('.entry').first().innerText(),/iPhone/);
+  const dates = await page.locator('.entry time').allTextContents();
+  assert.deepEqual(dates,[...dates].sort());
  }
  await page.locator('.entry').first().click();
  await page.locator('.article-body').waitFor();
+ const theme = await page.locator('html').getAttribute('data-theme');
  await page.locator('#theme-toggle').click();
+ assert.notEqual(await page.locator('html').getAttribute('data-theme'),theme);
  await goto('/memory/nagano/');
+ assert.notEqual(await page.locator('html').getAttribute('data-theme'),theme);
  await page.locator('.photos a').first().click();
  await page.keyboard.press('ArrowRight');
+ assert.match(await page.locator('dialog output').innerText(),/^02/);
  await page.keyboard.press('Escape');
  await page.locator('.language-menu summary').click();
  await page.locator('a[hreflang=en].language-option').click();

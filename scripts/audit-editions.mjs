@@ -6,6 +6,10 @@ const read = path => readFileSync(site + path, 'utf8');
 assert(!read('/sitemap.xml').includes('/dev/'));
 for (const design of ['test01','test02','test03']) {
   const prefix = '/dev/' + design + '/';
+  for (const [,url] of read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const route = new URL(url).pathname.replace(/^\/tecirc\//, '');
+    assert(existsSync(site+prefix+route+'index.html'), 'Missing '+route);
+  }
   const pages = readdirSync(site + prefix,{recursive:true}).filter(p=>p.endsWith('.html'));
   for (const file of pages) {
     const html = read(prefix + file);
@@ -19,7 +23,7 @@ for (const design of ['test01','test02','test03']) {
     if (file.endsWith('editor/index.html') || !file.endsWith('index.html') || file.endsWith('note/index.html')) continue;
     const original = read('/'+file);
     const body = source => source.split('<div class="article-body">')[1]?.split('</article>')[0].replace(/\s+/g,' ').trim();
-    if (body(original)!==body(html)) console.log('DIFF',file,body(original)?.length,body(html)?.length);
+    assert.equal(body(html),body(original),file);
     const captions = source => [...source.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)].map(m=>m[1].replace(/\s/g,''));
     assert.deepEqual(captions(html),captions(original),file);
     const anchors = source => [...source.matchAll(/<a\s[^>]*?href="([^"]+)"/g)].map(m=>m[1].replace(prefix,'/')).filter(v=>v.startsWith('/tecirc/'));

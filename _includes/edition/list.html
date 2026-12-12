@@ -17,11 +17,13 @@
   <a class="entry" href="{{ root }}{{ item.url }}">
     {% if kind != 'sitemap' and item.image %}
       {% if key == 'memory' or edition == 'test03' or edition == 'test01' and forloop.first %}
-        {% include edition/picture.html src=item.image alt='' eager=forloop.first %}
+        {% assign priority = forloop.first %}
+        {% if kind == 'home' and key == 'memory' or edition == 'test03' and kind == 'home' %}{% assign priority = false %}{% endif %}
+        {% include edition/picture.html src=item.image alt='' eager=priority %}
       {% endif %}
     {% endif %}
     <div>
-      <time datetime="{{ item.date | date: '%F' }}">{{ item.date | date: '%Y.%m.%d' }}</time>
+      <time datetime="{{ item.date | date: '%F' }}">{% if kind == 'home' %}{{ item.date | date: '%Y.%m.%d' }}{% else %}{{ item.date_display | default: item.date | date: '%Y.%m.%d' }}{% endif %}</time>
       <strong>{{ item.list_title | default: item.title | escape }}</strong>
       {% if kind == 'notes' or kind == 'memory' or kind == 'home' and key == 'notes' and forloop.first and edition == 'test01' %}
         <p>{{ item.description | escape }}</p>

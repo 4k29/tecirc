@@ -9,5 +9,5 @@
     </a>
   {% endfor %}
   </div>
-  <div class="transport" hidden><button aria-label="Previous">←</button><output>01 / {{ memories.size }}</output><button aria-label="Next">→</button></div>
+  <div class="transport" hidden><button aria-label="{% if current_lang == 'en' %}Previous{% else %}前のアルバム{% endif %}">←</button><output>01 / {{ memories.size }}</output><button aria-label="{% if current_lang == 'en' %}Next{% else %}次のアルバム{% endif %}">→</button></div>
 </section>

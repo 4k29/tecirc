@@ -48,6 +48,10 @@
   dialog.setAttribute('aria-label','Memory');
   dialog.innerHTML = '<img alt=""><div class="transport"><button aria-label="Previous">←</button><output></output><button aria-label="Next">→</button></div><button class="close" aria-label="Close" autofocus>×</button>';
   document.body.append(dialog);
+  if (!en) {
+    dialog.querySelector('.close').setAttribute('aria-label','閉じる');
+    dialog.querySelectorAll('.transport button').forEach((button,i) => button.setAttribute('aria-label',i ? '次の写真' : '前の写真'));
+  }
   let index;
   function show(i) {
     index = (i + links.length) % links.length;

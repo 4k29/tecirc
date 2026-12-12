@@ -99,7 +99,7 @@ document.documentElement.dataset.theme = mode;
   <header class="heading"><h1>{{ original.title | escape }}</h1></header>
   <div class="photos">
   {% for photo in original.photos %}
-    <figure><a href="{{ photo.src | relative_url }}">{% include edition/picture.html src=photo.src alt=photo.caption eager=forloop.first %}</a>
+    <figure><a href="{{ photo.src | relative_url }}">{% assign alt = photo.alt | default: photo.caption | default: original.title %}{% include edition/picture.html src=photo.src alt=alt eager=forloop.first %}</a>
     <figcaption><span>{{ forloop.index | prepend: '0' | slice: -2,2 }}</span> {{ photo.caption | escape }}</figcaption></figure>
   {% endfor %}
   </div>
@@ -109,7 +109,7 @@ document.documentElement.dataset.theme = mode;
     {% assign newer_index = forloop.index0 | minus: 1 %}
     {% assign newer = memories[newer_index] %}
     {% unless forloop.last %}<a href="{{ root }}{{ older.url }}">← Before</a>{% endunless %}
-    {% unless forloop.first %}<a href="{{ root }}{{ newer.url }}">Next →</a>{% endunless %}
+    {% unless forloop.first %}<a class="next" href="{{ root }}{{ newer.url }}">Next →</a>{% endunless %}
   {% endif %}{% endfor %}
   </nav>
 {% when 'about','privacy' %}

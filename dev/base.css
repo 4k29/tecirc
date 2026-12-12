@@ -60,7 +60,7 @@ figcaption {padding-top:10px}
 figcaption span {margin-right:1em;color:var(--accent)}
 .pager {margin-top:3em}
 .pager a {padding:12px 0}
-.pager a[href]:last-child:not(:first-child) {margin-left:auto}
+.pager .next {margin-left:auto}
 dialog {background:#101010;color:white;border:none;padding:0;width:100%;height:100%;max-width:none;max-height:none}
 dialog[open] {display:grid;place-items:center;grid-template-rows:1fr auto}
 dialog img {max-height:calc(100dvh - 90px);object-fit:contain}
@@ -90,3 +90,5 @@ body:has(dialog[open]) {overflow:hidden}
 .article-body h2 {margin-bottom:.85em}
 .article-body>p+p {margin-top:1.3em}
 .article-body h3 {margin:2em 0 .7em}
+
+.entry img {background:color-mix(in srgb,var(--text) 5%,transparent)}

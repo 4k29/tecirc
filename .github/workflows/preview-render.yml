@@ -19,4 +19,4 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk
           npm install --no-save playwright-core
           python3 -m http.server 8050 --directory _site 2>/dev/null &
-          node scripts/check-designs.mjs
+          SHOTS=1 node scripts/check-designs.mjs
