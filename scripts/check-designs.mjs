@@ -62,14 +62,6 @@ for(const design of ['test03','test02','test01']){
   await page.locator('.reel button').last().click();
   await page.locator('.reel output').filter({hasText:'02 /'}).waitFor();
  }
- for (const area of ['notes','memory']) {
-  await page.goto(host+root+'/'+area+'/editor/');
-  await page.locator('.editor-github-help').click();
-  assert.equal(page.url(),host+root+'/editor/setup/');
-  assert.equal(await page.locator('.setup-page h1').innerText(),'Editorの初期設定');
-  await page.locator('.setup-back').click();
-  assert.equal(page.url(),host+root+'/');
- }
  console.log('PASSED',design);
  await page.close();
 }

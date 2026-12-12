@@ -1,6 +1,6 @@
 # Tecirc editions
 
-The three roots are `/dev/test01/`, `/dev/test02/` and `/dev/test03/` under the configured base URL. Pages are public, with noindex metadata. They are excluded from the public sitemap. Editor routes use the existing editors, including their real draft and publishing destinations.
+The three roots are `/dev/test01/`, `/dev/test02/` and `/dev/test03/` under the configured base URL. Pages are public, with noindex metadata. They are excluded from the public sitemap. Editor and editor setup routes are intentionally outside these reader-facing editions.
 
 ## Content and routes
 

@@ -1,9 +1,0 @@
----
-layout: null
-permalink: /dev/test01/editor/setup/
-sitemap: false
-noindex: true
----
-{% capture html %}{% include_relative editor/setup/index.html %}{% endcapture %}
-{% capture extras %}<link rel="stylesheet" href="/tecirc/dev/test01/editor.css"></head>{% endcapture %}
-{{ html | replace: '../../style.css', '/tecirc/style.css' | replace: '</head>', extras }}

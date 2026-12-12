@@ -11,8 +11,8 @@ for (const design of ['test01','test02','test03']) {
     assert(existsSync(site+prefix+route+'index.html'), 'Missing '+route);
   }
   const pages = readdirSync(site + prefix,{recursive:true}).filter(p=>p.endsWith('.html'));
-  const originals = readdirSync(site,{recursive:true}).filter(p=>!p.startsWith('dev/') && /\.html?$/.test(p));
-  console.log('Original HTML files:',originals.length);
+  const originals = readdirSync(site,{recursive:true}).filter(p=>!p.startsWith('dev/') && !p.split('/').includes('editor') && /\.html?$/.test(p));
+  console.log('Reader-facing HTML files:',originals.length);
   assert.deepEqual(originals.filter(p=>!pages.includes(p)),[]);
   for (const file of pages) {
     const html = read(prefix + file);
@@ -23,7 +23,7 @@ for (const design of ['test01','test02','test03']) {
       assert(url.startsWith('/tecirc'+prefix),file+' escaped '+url);
       assert(existsSync('_site'+url.split(/[?#]/)[0]),file+' missing '+url);
     }
-    if (file.endsWith('editor/index.html') || !file.endsWith('index.html') || file.endsWith('note/index.html')) continue;
+    if (!file.endsWith('index.html') || file.endsWith('note/index.html')) continue;
     const original = read('/'+file);
     const body = source => source.split('<div class="article-body">')[1]?.split('</article>')[0].replace(/\s+/g,' ').trim();
     assert.equal(body(html),body(original),file);
