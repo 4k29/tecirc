@@ -1,0 +1,11 @@
+<section class="reel" aria-label="Memory">
+  <div class="frames">
+  {% for item in memories %}
+    <a href="{{ root }}{{ item.url }}">
+      {% include edition/picture.html src=item.image alt='' eager=forloop.first wide=true %}
+      <div><small>Memory / {{ item.date | date: '%Y.%m.%d' }}</small><strong>{{ item.list_title | default: item.title | escape }} ↗</strong></div>
+    </a>
+  {% endfor %}
+  </div>
+  <div class="transport" hidden><button aria-label="Previous">←</button><output>01 / {{ memories.size }}</output><button aria-label="Next">→</button></div>
+</section>
