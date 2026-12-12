@@ -11,11 +11,12 @@ for (const design of ['test01','test02','test03']) {
     assert(existsSync(site+prefix+route+'index.html'), 'Missing '+route);
   }
   const pages = readdirSync(site + prefix,{recursive:true}).filter(p=>p.endsWith('.html'));
-  const originals = readdirSync(site,{recursive:true}).filter(p=>!p.startsWith('dev/') && !p.split('/').includes('editor') && /\.html?$/.test(p));
+  const originals = readdirSync(site,{recursive:true}).filter(p=>!p.startsWith('dev/') && !(/^google[0-9a-f]+\.html$/.test(p) && read('/'+p).startsWith('google-site-verification:')) && !p.split('/').includes('editor') && /\.html?$/.test(p));
   console.log('Reader-facing HTML files:',originals.length);
   assert.deepEqual(originals.filter(p=>!pages.includes(p)),[]);
   for (const file of pages) {
     const html = read(prefix + file);
+    if (file === 'SECURITY.html') assert(html.includes('Thank you.') && html.includes('Security Policy'));
     assert.match(html, /name="robots" content="noindex/, file);
     assert(!html.includes('{%') && !html.includes('{{'),file);
     for (const [,url] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {

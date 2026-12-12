@@ -3,7 +3,7 @@ import {dirname} from 'node:path';
 
 // GitHub Pages safe mode cannot run a generator. Only route metadata lives in dev.
 const routes = ['/', '/about/', '/privacy/', '/notes/', '/memory/', '/sitemap/'];
-routes.push(...routes.map(path => '/en' + path), '/404.html');
+routes.push(...routes.map(path => '/en' + path), '/404.html', '/SECURITY.html');
 for (const dir of ['_notes','_memories','en/notes','en/memory']) {
   for (const file of readdirSync(dir).filter(name => name.endsWith('.md'))) {
     const data = readFileSync(dir + '/' + file,'utf8').split('---')[1];

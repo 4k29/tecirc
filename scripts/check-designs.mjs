@@ -15,7 +15,7 @@ for(const design of ['test03','test02','test01']){
  for(const width of [1280,390,768,320]){
   await page.setViewportSize({width,height:width===1280?900:844});
   await page.emulateMedia({colorScheme:width===768?'dark':'light'});
-  for(const path of ['/','/notes/','/notes/ipad-to-paper/','/memory/','/memory/nagano/','/about/','/privacy/','/sitemap/','/en/','/en/notes/Instants/']){
+  for(const path of ['/','/notes/','/notes/ipad-to-paper/','/memory/','/memory/nagano/','/about/','/SECURITY.html','/privacy/','/sitemap/','/en/','/en/notes/Instants/']){
    await goto(path);
    const result=await page.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('h1')?.innerText,document.querySelectorAll('img').length]);
    if(result[0]>width+1||!result[1])errors.push([design,path,width,result]);

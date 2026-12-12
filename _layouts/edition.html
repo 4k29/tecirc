@@ -33,7 +33,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<title>{{ original.title | default: original.seo_title | default: 'Tecirc' | escape }}{% if kind != 'home' %} · Tecirc{% endif %}</title>
+<title>{% if kind == 'SECURITY.html' %}Security Policy{% else %}{{ original.title | default: original.seo_title | default: 'Tecirc' | escape }}{% endif %}{% if kind != 'home' %} · Tecirc{% endif %}</title>
 {% if page.destination %}
 <meta http-equiv="refresh" content="0;url={{ root }}{{ page.destination }}">
 </head><body><a href="{{ root }}{{ page.destination }}">Tecirc</a>
@@ -112,6 +112,8 @@ document.documentElement.dataset.theme = mode;
     {% unless forloop.first %}<a class="next" href="{{ root }}{{ newer.url }}">Next →</a>{% endunless %}
   {% endif %}{% endfor %}
   </nav>
+{% when 'SECURITY.html' %}
+  <section class="article-body" lang="en">{{ original.content | markdownify }}</section>
 {% when 'about','privacy' %}
   {{ original.content | split: '<main' | last | split: '</main>' | first | split: 'tabindex="-1">' | last }}
 {% when 'sitemap' %}
