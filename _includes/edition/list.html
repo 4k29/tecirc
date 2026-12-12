@@ -1,0 +1,35 @@
+{% assign key = include.label | downcase %}
+{% assign count = include.limit | default: include.items.size %}
+<section class="collection {{ key }}-set" id="{{ key }}" aria-label="{{ include.label }}">
+{% if kind == 'home' or kind == 'sitemap' %}
+  <div class="bar"><h2>{{ include.label }}{% if kind == 'sitemap' %} <small>{{ count }}</small>{% endif %}</h2>
+  {% if kind == 'home' %}<a href="{{ home }}/{{ key }}/">All {% if key == 'notes' %}notes{% else %}memories{% endif %} ↗</a>{% endif %}</div>
+{% endif %}
+{% if edition == 'test02' and kind != 'sitemap' %}
+  <div class="tools" hidden>
+    <input type="search" placeholder="{% if current_lang == 'en' %}Search{% else %}検索{% endif %}" aria-label="{{ include.label }} {% if current_lang == 'en' %}search{% else %}検索{% endif %}">
+    <output aria-live="polite">{{ count }}/{{ count }}</output>
+    <button type="button">Date ↓</button>
+  </div>
+{% endif %}
+<div class="entries">
+{% for item in include.items limit: count %}
+  <a class="entry" href="{{ root }}{{ item.url }}">
+    {% if kind != 'sitemap' and item.image %}
+      {% if key == 'memory' or edition == 'test03' or edition == 'test01' and forloop.first %}
+        {% assign priority = forloop.first %}
+        {% if kind == 'home' and key == 'memory' or edition == 'test03' and kind == 'home' %}{% assign priority = false %}{% endif %}
+        {% include edition/picture.html src=item.image alt='' eager=priority %}
+      {% endif %}
+    {% endif %}
+    <div>
+      <time datetime="{{ item.date | date: '%F' }}">{% if kind == 'home' %}{{ item.date | date: '%Y.%m.%d' }}{% else %}{{ item.date_display | default: item.date | date: '%Y.%m.%d' }}{% endif %}</time>
+      <strong>{{ item.list_title | default: item.title | escape }}</strong>
+      {% if kind == 'notes' or kind == 'memory' or kind == 'home' and key == 'notes' and forloop.first and edition == 'test01' %}
+        <p>{{ item.description | escape }}</p>
+      {% endif %}
+    </div><span aria-hidden="true">↗</span>
+  </a>
+{% endfor %}
+</div>
+</section>

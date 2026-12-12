@@ -1,0 +1,13 @@
+<section class="reel" aria-label="Memory">
+  <div class="frames">
+  {% for item in memories %}
+    <a href="{{ root }}{{ item.url }}">
+      {% assign cover = item.image %}
+      {% if item.url contains '/memory/nagano/' %}{% assign cover = item.photos[13].src | default: item.image %}{% endif %}
+      {% include edition/picture.html src=cover alt='' eager=forloop.first wide=true %}
+      <div><small>Memory / {{ item.date | date: '%Y.%m.%d' }}</small><strong>{{ item.list_title | default: item.title | escape }} ↗</strong></div>
+    </a>
+  {% endfor %}
+  </div>
+  <div class="transport" hidden><button aria-label="{% if current_lang == 'en' %}Previous{% else %}前のアルバム{% endif %}">←</button><output>01 / {{ memories.size }}</output><button aria-label="{% if current_lang == 'en' %}Next{% else %}次のアルバム{% endif %}">→</button></div>
+</section>

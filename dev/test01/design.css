@@ -1,0 +1,38 @@
+html {--bg:#191815;--text:#f4f0e7;--line:#494640;--secondary:#dbd5c9;--muted:#bbb3a3;--accent:#ff866b;--serif:Georgia,"Times New Roman","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+html[data-theme=light] {--bg:#f8f5ed;--text:#231e19;--line:#cbc3b5;--secondary:#4d453d;--muted:#695f53;--accent:#b5371f}
+.mast {border-bottom:1px solid var(--text)}
+.identity svg,.bar a,.note-hero>p,.entry time {color:var(--accent)}
+.home .identity span {display:none}
+.home .identity svg {width:48px;height:48px}
+h1,h2,.info-hero h1,.info-section h2,.entry strong,.article-body,.lead {font-family:var(--serif);font-weight:500}
+.intro {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;padding:3vw 0 4vw;border-bottom:4px double var(--text)}
+.intro h1 {font-size:clamp(95px,17vw,235px);line-height:.95;letter-spacing:-.064em}
+.lead {font-size:clamp(20px,2.25vw,32px);line-height:1.12;font-style:italic;letter-spacing:-.04em}
+.hero-description {font-size:14px;max-width:28em}
+.home .notes-set {margin-top:26px}
+.bar {padding:0 0 15px}
+.notes-set .entries {display:grid;grid-template-columns:1.45fr 1fr;column-gap:4%;align-items:start}
+.notes-set .entry:first-child {grid-row:1/span 12;display:block;border:0;padding:0;position:sticky;top:100px}
+.notes-set .entry:first-child img {width:100%;margin-bottom:22px}
+.notes-set .entry:first-child strong {font-size:clamp(26px,2.7vw,40px);line-height:1.45;margin-top:10px}
+.notes-set .entry:first-child span {display:none}
+.notes-set .entry:not(:first-child) strong {font-size:clamp(17px,1.42vw,21px);margin-top:4px}
+.memory-set .entries {display:grid;grid-template-columns:repeat(3,1fr);gap:32px 20px}
+.memory-set .entry {display:block;padding:0;border:none}
+.memory-set img {width:100%;aspect-ratio:4/3;margin-bottom:14px}
+.memory-set .entry>span {position:absolute;bottom:8px;right:0}
+.memory-set strong {font-size:30px}
+.note-hero {text-align:center;border-bottom:4px double var(--text)}
+.note-hero h1 {margin-inline:auto;font-weight:600}
+.photos figure:nth-child(3n+1) {grid-column:1/-1}
+.photos img {max-height:85vh;object-fit:contain;background:color-mix(in srgb,var(--text) 4%,transparent)}
+.info-section h2,.bio h2 {font-style:italic;color:var(--accent)}
+@media(max-width:800px){
+ .intro {display:block;padding:20px 0 26px}
+ .intro h1 {font-size:29vw;margin-bottom:20px}
+ .hero-description {font-size:13px}
+ .notes-set .entries,.memory-set .entries {display:block}
+ .notes-set .entry:first-child {position:static;margin-bottom:26px}
+ .memory-set .entry {margin-bottom:36px}
+ .notes-set .entry:first-child img {margin-bottom:12px}
+}

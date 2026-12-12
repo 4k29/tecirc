@@ -1,0 +1,143 @@
+{% assign edition = page.url | split: '/' | slice: 2 | first %}
+{% assign root = '/dev/' | append: edition | relative_url %}
+{% assign route = page.source_url %}
+{% assign prefix = route | slice: 0,4 %}
+{% assign current_lang = 'ja' %}
+{% assign locale_prefix = '' %}
+{% assign notes = site.notes %}
+{% assign memories = site.memories %}
+{% if prefix == '/en/' %}
+  {% assign current_lang = 'en' %}
+  {% assign locale_prefix = '/en' %}
+  {% assign notes = site.pages | where: 'layout', 'note' | where: 'lang', 'en' %}
+  {% assign memories = site.pages | where: 'layout', 'memory' | where: 'lang', 'en' %}
+{% endif %}
+{% assign notes = notes | sort: 'date' | reverse %}
+{% assign memories = memories | sort: 'date' | reverse %}
+{% assign path = route | remove_first: locale_prefix %}
+{% assign home = root | append: locale_prefix %}
+{% assign original = site.pages | where: 'url', route | first %}
+{% assign kind = path | split: '/' | slice: 1 | first %}
+{% if path == '/' %}
+  {% assign kind = 'home' %}
+{% elsif path contains '/notes/' and path != '/notes/' %}
+  {% assign original = notes | where: 'url', route | first %}
+  {% assign kind = 'article' %}
+{% elsif path contains '/memory/' and path != '/memory/' %}
+  {% assign original = memories | where: 'url', route | first %}
+  {% assign kind = 'album' %}
+{% endif %}
+<!doctype html>
+<html lang="{{ current_lang }}" data-edition="{{ edition }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>{% if kind == 'SECURITY.html' %}Security Policy{% else %}{{ original.title | default: original.seo_title | default: 'Tecirc' | escape }}{% endif %}{% if kind != 'home' %} · Tecirc{% endif %}</title>
+{% if page.destination %}
+<meta http-equiv="refresh" content="0;url={{ root }}{{ page.destination }}">
+</head><body><a href="{{ root }}{{ page.destination }}">Tecirc</a>
+{% else %}
+<link rel="canonical" href="{{ route | absolute_url }}">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<meta property="og:image" content="{{ original.image | default: site.image | absolute_url }}">
+<script>
+let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+try { mode = localStorage.getItem('{{ edition }}-tecirc-theme') || mode; } catch {}
+document.documentElement.dataset.theme = mode;
+</script>
+<style>@layer original { {% include styles/public.min.css %} }</style>
+<link rel="stylesheet" href="{{ '/dev/base.css' | relative_url }}">
+<link rel="stylesheet" href="{{ root }}/design.css">
+<script defer src="{{ '/dev/controls.js' | relative_url }}"></script>
+<script defer src="{{ '/dev/browse.js' | relative_url }}"></script>
+{% if kind == 'article' %}<script defer src="{{ site.data.assets.article | relative_url }}"></script>{% endif %}
+</head>
+<body class="{{ kind }}" id="top">
+<a class="skip-link" href="#main-content">{% if current_lang == 'en' %}Skip to content{% else %}本文へスキップ{% endif %}</a>
+<div class="shell">
+<header class="mast">
+  <a class="identity" href="{{ home }}/" aria-label="Tecirc Home">{% include tecirc-mark.html %}<span>Tecirc</span></a>
+  <nav aria-label="Navigation">
+  {% assign sections = 'About Notes Memory' | split: ' ' %}
+  {% for name in sections %}
+    {% assign segment = name | downcase | prepend: '/' | append: '/' %}
+    <a href="{{ home }}{{ segment }}"{% if path contains segment %} aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+  </nav>
+</header>
+<main id="main-content" tabindex="-1">
+{% case kind %}
+{% when 'home' %}
+  {% assign intro = original.content | split: '<p class="lead">' | last | split: '</section>' | first %}
+  {% assign profile = original.content | split: '<div class="section-body profile">' | last | split: '<p class="about-more">' | first %}
+  <div class="intro"><h1>Tecirc</h1><div><p class="lead">{{ intro }}</div></div>
+  {% if edition == 'test03' %}{% include edition/reel.html %}{% endif %}
+  {% include edition/list.html items=notes label='Notes' limit=6 %}
+  {% include edition/list.html items=memories label='Memory' limit=3 %}
+  <section class="bio" id="about"><h2>About <small>Tech + Circle</small></h2><div>{{ profile }}<a href="{{ home }}/about/">More about Tecirc ↗</a></div></section>
+{% when 'notes','memory' %}
+  <header class="heading"><h1>{{ original.title }}</h1><p>{{ original.description }}</p></header>
+  {% if kind == 'notes' %}{% include edition/list.html items=notes label='Notes' %}
+  {% else %}{% include edition/list.html items=memories label='Memory' %}{% endif %}
+{% when 'article' %}
+  <article class="note-content">
+    <header class="note-hero"><p>Note / <time datetime="{{ original.date | date: '%F' }}">{{ original.date | date: '%Y.%m.%d' }}</time></p><h1>{{ original.title | escape }}</h1></header>
+    <div class="article-body">
+      {% assign content = original.content | markdownify %}
+      {% include article-content.html %}
+    </div>
+  </article>
+  <div class="article-share">
+    <a href="{{ home }}/notes/">{% if current_lang == 'en' %}All Notes ↗{% else %}Notes一覧へ ↗{% endif %}</a>
+    {% capture share %}{{ original.title }}
+{{ page.url | absolute_url }}{% endcapture %}
+    <a href="https://twitter.com/intent/tweet?text={{ share | url_encode }}" target="_blank" rel="noopener noreferrer">Share on X ↗</a>
+  </div>
+{% when 'album' %}
+  <header class="heading"><h1>{{ original.title | escape }}</h1></header>
+  <div class="photos">
+  {% for photo in original.photos %}
+    <figure><a href="{{ photo.src | relative_url }}">{% assign alt = photo.alt | default: photo.caption | default: original.title %}{% include edition/picture.html src=photo.src alt=alt eager=forloop.first %}</a>
+    <figcaption><span>{{ forloop.index | prepend: '0' | slice: -2,2 }}</span> {{ photo.caption | escape }}</figcaption></figure>
+  {% endfor %}
+  </div>
+  <nav class="pager" aria-label="Memory navigation">
+  {% for item in memories %}{% if item.url == route %}
+    {% assign older = memories[forloop.index] %}
+    {% assign newer_index = forloop.index0 | minus: 1 %}
+    {% assign newer = memories[newer_index] %}
+    {% unless forloop.last %}<a href="{{ root }}{{ older.url }}">← Before</a>{% endunless %}
+    {% unless forloop.first %}<a class="next" href="{{ root }}{{ newer.url }}">Next →</a>{% endunless %}
+  {% endif %}{% endfor %}
+  </nav>
+{% when 'SECURITY.html' %}
+  <section class="article-body" lang="en">{{ original.content | markdownify }}</section>
+{% when 'about','privacy' %}
+  {{ original.content | split: '<main' | last | split: '</main>' | first | split: 'tabindex="-1">' | last }}
+{% when 'sitemap' %}
+  <header class="heading"><h1>Sitemap</h1><p>{{ original.description }}</p></header>
+  <section class="directory"><h2>Pages <small>5</small></h2>
+  <a href="{{ home }}/">Home</a>
+  {% assign pages = 'About Notes Memory Privacy' | split: ' ' %}
+  {% for name in pages %}<a href="{{ home }}/{{ name | downcase }}/">{{ name }}</a>{% endfor %}</section>
+  {% include edition/list.html items=notes label='Notes' %}
+  {% include edition/list.html items=memories label='Memory' %}
+{% else %}
+  <h1>404</h1><a href="{{ root }}/">Home / 日本語</a> · <a href="{{ root }}/en/">English</a>
+{% endcase %}
+</main>
+<footer>
+  <p>© {{ site.time | date: "%Y" }} Tecirc</p>
+  <div class="footer-links"><a href="https://x.com/p_horeer" target="_blank" rel="noopener noreferrer">X ↗</a><a href="{{ home }}/privacy/">Privacy</a><a href="{{ home }}/sitemap/">Sitemap</a><a href="#top">Back to top ↑</a></div>
+  {% assign translated_url = path | prepend: '/en' %}
+  {% assign translated_page = site.pages | where: 'url', translated_url | first %}
+  {% assign japanese_url = '/dev/' | append: edition | append: path %}
+  {% assign english_url = '/dev/' | append: edition | append: translated_url %}
+  {% include site-controls.html %}
+</footer>
+</div>
+{% endif %}
+</body>
+</html>
