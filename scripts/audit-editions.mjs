@@ -11,6 +11,9 @@ for (const design of ['test01','test02','test03']) {
     assert(existsSync(site+prefix+route+'index.html'), 'Missing '+route);
   }
   const pages = readdirSync(site + prefix,{recursive:true}).filter(p=>p.endsWith('.html'));
+  const originals = readdirSync(site,{recursive:true}).filter(p=>!p.startsWith('dev/') && /\.html?$/.test(p));
+  console.log('Original HTML files:',originals.length);
+  assert.deepEqual(originals.filter(p=>!pages.includes(p)),[]);
   for (const file of pages) {
     const html = read(prefix + file);
     assert.match(html, /name="robots" content="noindex/, file);

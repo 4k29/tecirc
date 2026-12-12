@@ -1,0 +1,11 @@
+body, .editor-github-gate {background:var(--desk);color:var(--paper)}
+.editor-github-gate {overflow:auto}
+.editor-github-card,.setup-note {background:color-mix(in srgb,var(--paper) 4%,var(--desk));border:1px solid color-mix(in srgb,var(--paper) 24%,var(--desk));border-radius:var(--corners)}
+.editor-github-card h1,.setup-page h1,.setup-page h2,.editor-breadcrumb h1,.memory-editor-breadcrumb {font-family:var(--heading);color:var(--paper)}
+.editor-github-card h1,.setup-page h1 {font-size:clamp(25px,4vw,36px);line-height:1.35}
+.setup-page h2 {font-size:20px}
+.setup-page p,.setup-page li,.editor-github-message,.editor-github-form label,.editor-github-help,.editor-github-result {font-size:14px;color:var(--paper);line-height:1.9}
+.editor-github-kicker,.setup-page a,.editor-github-help,.editor-breadcrumb a,.memory-editor-breadcrumb a {color:var(--highlight);font-size:13px}
+.editor-github-form input {font-size:16px}
+.editor-github-form button {background:var(--highlight);color:var(--desk);border-radius:var(--corners);font-size:14px;min-height:44px}
+.setup-page {overflow-wrap:anywhere}
