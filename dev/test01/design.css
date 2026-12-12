@@ -6,7 +6,7 @@ html[data-theme=light] {--bg:#f8f5ed;--text:#231e19;--line:#cbc3b5;--secondary:#
 .home .identity svg {width:48px;height:48px}
 h1,h2,.info-hero h1,.info-section h2,.entry strong,.article-body,.lead {font-family:var(--serif);font-weight:500}
 .intro {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;padding:3vw 0 4vw;border-bottom:4px double var(--text)}
-.intro h1 {font-size:clamp(95px,17vw,235px);line-height:.95;letter-spacing:-.081em}
+.intro h1 {font-size:clamp(95px,17vw,235px);line-height:.95;letter-spacing:-.064em}
 .lead {font-size:clamp(20px,2.25vw,32px);line-height:1.12;font-style:italic;letter-spacing:-.04em}
 .hero-description {font-size:14px;max-width:28em}
 .home .notes-set {margin-top:26px}

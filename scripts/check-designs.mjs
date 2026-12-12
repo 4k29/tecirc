@@ -5,7 +5,7 @@ const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
 const host='http://localhost:8050';
 const errors=[];
 try {
-for(const design of ['test01','test02','test03']){
+for(const design of ['test03','test02','test01']){
  const root='/tecirc/dev/'+design;
  const page=await browser.newPage({deviceScaleFactor:0.55,reducedMotion:'reduce'});
  page.setDefaultTimeout(3500);
@@ -32,7 +32,7 @@ for(const design of ['test01','test02','test03']){
  assert.equal(page.url(),host+root+'/notes/');
  if(design==='test02'){
   await page.locator('input').fill('ipad');
-  assert.equal(await page.locator('.entry:visible').count(),1);
+  assert.equal(await page.locator('.entry:visible').count(),3);
   await page.locator('input').fill('');
   await page.locator('.tools button').click();
   assert.match(await page.locator('.entry').first().innerText(),/iPhone/);

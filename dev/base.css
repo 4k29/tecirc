@@ -85,3 +85,8 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:360px){.identity span {display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.article-body h2:not(:first-child) {margin-top:2.3em}
+.article-body h2 {margin-bottom:.85em}
+.article-body>p+p {margin-top:1.3em}
+.article-body h3 {margin:2em 0 .7em}

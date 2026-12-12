@@ -2,7 +2,9 @@
   <div class="frames">
   {% for item in memories %}
     <a href="{{ root }}{{ item.url }}">
-      {% include edition/picture.html src=item.image alt='' eager=forloop.first wide=true %}
+      {% assign cover = item.image %}
+      {% if item.url contains '/memory/nagano/' %}{% assign cover = item.photos[13].src | default: item.image %}{% endif %}
+      {% include edition/picture.html src=cover alt='' eager=forloop.first wide=true %}
       <div><small>Memory / {{ item.date | date: '%Y.%m.%d' }}</small><strong>{{ item.list_title | default: item.title | escape }} ↗</strong></div>
     </a>
   {% endfor %}

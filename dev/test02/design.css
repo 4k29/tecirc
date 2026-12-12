@@ -53,3 +53,5 @@ html[data-theme=light] {--bg:#fcfdff;--text:#10182a;--secondary:#38445c;--line:#
  .photos {grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools {gap:6px;padding:0 8px}
 }
+
+@media(min-width:941px){.home .identity span {display:none}.home .identity svg {width:60px;height:60px}}
