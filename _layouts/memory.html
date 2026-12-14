@@ -31,6 +31,9 @@
         "@type": "ImageObject",
         "contentUrl": {{ photo.src | absolute_url | jsonify }},
         "caption": {{ photo.caption | default: page.title | jsonify }},
+        "creditText": {{ site.author | jsonify }},
+        "copyrightNotice": {{ site.author | prepend: '© ' | jsonify }},
+        "license": {{ locale_prefix | append: '/about/' | absolute_url | append: '#photo-license' | jsonify }},
         "creator": {"@type": "Person", "name": {{ site.author | jsonify }}}
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
