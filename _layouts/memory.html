@@ -7,6 +7,7 @@
 {% include seo.html %}
 
   {% assign photographer = '4k29' %}
+  {% assign photo_license_url = locale_prefix | append: '/about/' | absolute_url | append: '#photo-license' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +35,8 @@
         "caption": {{ photo.caption | default: page.title | jsonify }},
         "creditText": {{ photographer | jsonify }},
         "copyrightNotice": {{ photographer | prepend: '© ' | jsonify }},
-        "license": {{ locale_prefix | append: '/about/' | absolute_url | append: '#photo-license' | jsonify }},
+        "license": {{ photo_license_url | jsonify }},
+        "acquireLicensePage": {{ photo_license_url | jsonify }},
         "creator": {"@type": "Person", "name": {{ photographer | jsonify }}}
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
